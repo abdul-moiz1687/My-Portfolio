@@ -1,7 +1,10 @@
-import React, { useRef, useState } from "react";
+import React, { useContext, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { ThemeContext } from "../context/ThemeContext";
 
 function Contact() {
+  const { theme } = useContext(ThemeContext);
+
   const form = useRef();
 
   const [loading, setLoading] = useState(false);
@@ -9,8 +12,23 @@ function Contact() {
 
   emailjs.init("gJSx8uIemDMlgLgLR");
 
+  const isDark = theme === "dark";
+
+  const accentGradient = isDark
+    ? "from-blue-500 to-blue-600"
+    : "from-purple-400 to-purple-500";
+
+  const hoverBorder = isDark
+    ? "hover:border-blue-500"
+    : "hover:border-purple-400";
+
+  const iconBg = isDark ? "bg-blue-500/20" : "bg-purple-500/20";
+
+  const iconColor = isDark ? "text-blue-500" : "text-purple-500";
+
   const sendEmail = (e) => {
     e.preventDefault();
+
     setLoading(true);
     setStatus("");
 
@@ -35,123 +53,171 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white"
+      className={`py-24 transition-all duration-500 ${
+        isDark ? "bg-black text-white" : "bg-white text-gray-900"
+      }`}
     >
       <div className="max-w-6xl mx-auto px-6">
 
         {/* HEADING */}
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-          Contact Me
+          <span
+            className={`bg-gradient-to-r ${accentGradient} bg-clip-text text-transparent`}
+          >
+            Contact Me
+          </span>
         </h2>
 
-        <p className="text-gray-400 text-center mb-12">
-          Let’s connect and build something great together.
+        <p
+          className={`text-center mb-14 ${
+            isDark ? "text-gray-400" : "text-gray-600"
+          }`}
+        >
+          Let’s connect and build something meaningful together.
         </p>
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-10">
 
           {/* LEFT SIDE */}
-          <div className="space-y-6">
+          <div className="space-y-5">
 
-            {[
-              {
-                icon: "fa-envelope",
-                text: "abdulmoizarain766@gmail.com",
-                color: "text-blue-400"
-              },
-              {
-                icon: "fa-phone",
-                text: "03022481495",
-                color: "text-green-400"
-              },
-              {
-                icon: "fa-location-dot",
-                text: "Karachi, Pakistan",
-                color: "text-red-400"
-              },
-              {
-                icon: "fa-linkedin",
-                text: "LinkedIn Profile",
-                link: "https://www.linkedin.com/in/abdul-moiz-5108b3391",
-                color: "text-blue-500"
-              }
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 hover:border-blue-500 transition"
-              >
-                <i
-                  className={`fa-solid ${item.icon} ${item.color} text-xl`}
-                ></i>
-
-                {item.link ? (
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline"
-                  >
-                    {item.text}
-                  </a>
-                ) : (
-                  <p>{item.text}</p>
-                )}
+            {/* EMAIL */}
+            <a
+              href="mailto:abdulmoizarain766@gmail.com"
+              className={`flex items-center gap-4 p-5 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+                isDark
+                  ? `bg-white/5 border-white/10 ${hoverBorder}`
+                  : `bg-gray-50 border-gray-200 ${hoverBorder}`
+              }`}
+            >
+              <div className={`w-12 h-12 rounded-xl ${iconBg} flex items-center justify-center`}>
+                <i className={`fa-solid fa-envelope ${iconColor} text-lg`} />
               </div>
-            ))}
 
+              <div>
+                <p className="font-semibold">Email</p>
+                <p className={`text-sm ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+                  abdulmoizarain766@gmail.com
+                </p>
+              </div>
+            </a>
+
+            {/* PHONE */}
+            <a
+              href="tel:03022481495"
+              className={`flex items-center gap-4 p-5 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+                isDark
+                  ? `bg-white/5 border-white/10 ${hoverBorder}`
+                  : `bg-gray-50 border-gray-200 ${hoverBorder}`
+              }`}
+            >
+              <div className={`w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center`}>
+                <i className="fa-solid fa-phone text-green-500 text-lg" />
+              </div>
+
+              <div>
+                <p className="font-semibold">Phone</p>
+                <p className={`text-sm ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+                  03022481495
+                </p>
+              </div>
+            </a>
+
+            {/* LOCATION */}
+            <div
+              className={`flex items-center gap-4 p-5 rounded-2xl border ${
+                isDark ? "bg-white/5 border-white/10" : "bg-gray-50 border-gray-200"
+              }`}
+            >
+              <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
+                <i className="fa-solid fa-location-dot text-red-500 text-lg" />
+              </div>
+
+              <div>
+                <p className="font-semibold">Location</p>
+                <p className={`text-sm ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+                  Karachi, Pakistan
+                </p>
+              </div>
+            </div>
+
+            {/* LINKEDIN */}
+            <a
+              href="https://www.linkedin.com/in/abdul-moiz-5108b3391"
+              target="_blank"
+              rel="noreferrer"
+              className={`flex items-center gap-4 p-5 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+                isDark
+                  ? `bg-white/5 border-white/10 ${hoverBorder}`
+                  : `bg-gray-50 border-gray-200 ${hoverBorder}`
+              }`}
+            >
+              <div className={`w-12 h-12 rounded-xl ${iconBg} flex items-center justify-center`}>
+                <i className={`fa-brands fa-linkedin ${iconColor} text-lg`} />
+              </div>
+
+              <div>
+                <p className="font-semibold">LinkedIn</p>
+                <p className={`text-sm ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+                  View Profile
+                </p>
+              </div>
+            </a>
           </div>
 
-          {/* RIGHT SIDE FORM */}
+          {/* FORM */}
           <form
             ref={form}
             onSubmit={sendEmail}
-            className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl border border-white/10 shadow-lg space-y-5"
+            className={`p-8 rounded-2xl border space-y-5 ${
+              isDark ? "bg-white/5 border-white/10" : "bg-gray-50 border-gray-200"
+            }`}
           >
+            <input
+              type="text"
+              name="from_name"
+              placeholder="Your Name"
+              required
+              className={`w-full p-4 rounded-xl outline-none border transition ${
+                isDark
+                  ? "bg-black border-gray-700 text-white placeholder-gray-500 focus:border-blue-500"
+                  : "bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-purple-400"
+              }`}
+            />
 
-            {/* NAME */}
-            <div className="flex items-center gap-3 border border-gray-600 rounded-lg px-3 focus-within:border-blue-500">
-              <i className="fa-solid fa-user text-gray-400"></i>
-              <input
-                type="text"
-                name="from_name"
-                placeholder="Your Name"
-                required
-                className="w-full bg-transparent p-3 outline-none text-white placeholder-gray-400"
-              />
-            </div>
+            <input
+              type="email"
+              name="from_email"
+              placeholder="Your Email"
+              required
+              className={`w-full p-4 rounded-xl outline-none border transition ${
+                isDark
+                  ? "bg-black border-gray-700 text-white placeholder-gray-500 focus:border-blue-500"
+                  : "bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-purple-400"
+              }`}
+            />
 
-            {/* EMAIL */}
-            <div className="flex items-center gap-3 border border-gray-600 rounded-lg px-3 focus-within:border-blue-500">
-              <i className="fa-solid fa-envelope text-gray-400"></i>
-              <input
-                type="email"
-                name="from_email"
-                placeholder="Your Email"
-                required
-                className="w-full bg-transparent p-3 outline-none text-white placeholder-gray-400"
-              />
-            </div>
+            <textarea
+              name="message"
+              rows="5"
+              placeholder="Your Message"
+              required
+              className={`w-full p-4 rounded-xl outline-none border resize-none transition ${
+                isDark
+                  ? "bg-black border-gray-700 text-white placeholder-gray-500 focus:border-blue-500"
+                  : "bg-white border-gray-300 text-gray-900 placeholder-gray-500 focus:border-purple-400"
+              }`}
+            />
 
-            {/* MESSAGE */}
-            <div className="flex items-start gap-3 border border-gray-600 rounded-lg px-3 focus-within:border-blue-500">
-              <i className="fa-solid fa-message text-gray-400 mt-3"></i>
-              <textarea
-                name="message"
-                placeholder="Your Message"
-                rows="4"
-                required
-                className="w-full bg-transparent p-3 outline-none text-white placeholder-gray-400"
-              ></textarea>
-            </div>
-
-            {/* BUTTON */}
             <button
               type="submit"
               disabled={loading}
-              className={`w-full py-3 rounded-lg font-medium transition ${
+              className={`w-full py-4 rounded-xl font-medium transition-all duration-300 ${
                 loading
-                  ? "bg-gray-500 cursor-not-allowed"
-                  : "bg-blue-600 hover:bg-blue-700"
+                  ? "bg-gray-500 cursor-not-allowed text-white"
+                  : isDark
+                  ? "bg-gradient-to-r from-blue-500 to-blue-600 hover:scale-[1.02] text-white"
+                  : "bg-gradient-to-r from-purple-400 to-purple-500 hover:scale-[1.02] text-white"
               }`}
             >
               {loading ? "Sending..." : "Send Message"}
@@ -159,7 +225,11 @@ function Contact() {
 
             {/* STATUS */}
             {status && (
-              <p className="text-center text-sm text-gray-300">
+              <p
+                className={`text-sm text-center ${
+                  isDark ? "text-gray-400" : "text-gray-600"
+                }`}
+              >
                 {status}
               </p>
             )}

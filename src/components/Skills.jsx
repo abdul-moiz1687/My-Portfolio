@@ -1,19 +1,40 @@
+import { useContext } from "react";
+import { ThemeContext } from "../context/ThemeContext";
 import { skills } from "../data/data";
 
 function Skills() {
+
+  const { theme } = useContext(ThemeContext);
+
   return (
     <section
       id="skills"
-      className="py-24 bg-gradient-to-b from-gray-900 to-gray-800 text-white"
+      className={`py-24 relative overflow-hidden transition-all duration-500 ${
+        theme === "dark"
+          ? "bg-gradient-to-b from-gray-900 to-gray-800 text-white"
+          : "bg-gradient-to-b from-purple-50 to-white text-gray-900"
+      }`}
     >
-      <div className="max-w-6xl mx-auto px-6">
+
+      {/* BACKGROUND GLOW */}
+      <div className={`absolute top-10 left-10 w-72 h-72 blur-3xl rounded-full ${
+        theme === "dark"
+          ? "bg-blue-600/10"
+          : "bg-purple-400/20"
+      }`}></div>
+
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
 
         {/* HEADING */}
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-          Skills & Technologies
+          <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+            Skills & Technologies
+          </span>
         </h2>
 
-        <p className="text-gray-400 text-center mb-12 max-w-xl mx-auto">
+        <p className={`text-center mb-12 max-w-xl mx-auto ${
+          theme === "dark" ? "text-gray-400" : "text-gray-600"
+        }`}>
           Technologies I use to build modern, responsive and interactive web applications.
         </p>
 
@@ -23,9 +44,13 @@ function Skills() {
           {skills.map((skill, index) => (
             <div
               key={index}
-              className="group bg-gray-800/60 backdrop-blur-lg p-6 rounded-2xl border border-gray-700 hover:border-blue-500 shadow-md hover:shadow-2xl transition transform hover:-translate-y-3 hover:scale-105 text-center"
+              className={`group p-6 rounded-2xl border backdrop-blur-lg text-center transition-all duration-300 transform hover:-translate-y-3 hover:scale-105 shadow-md hover:shadow-xl ${
+                theme === "dark"
+                  ? "bg-gray-800/60 border-gray-700 hover:border-blue-500"
+                  : "bg-white/60 border-purple-200 hover:border-purple-400"
+              }`}
             >
-              
+
               {/* ICON */}
               <div className="flex justify-center mb-4">
                 <i
@@ -34,7 +59,11 @@ function Skills() {
               </div>
 
               {/* NAME */}
-              <p className="font-semibold text-gray-200 group-hover:text-white">
+              <p className={`font-semibold transition ${
+                theme === "dark"
+                  ? "text-gray-200 group-hover:text-white"
+                  : "text-gray-800 group-hover:text-purple-700"
+              }`}>
                 {skill.name}
               </p>
 

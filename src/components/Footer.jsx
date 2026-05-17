@@ -1,8 +1,17 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ThemeContext } from "../context/ThemeContext";
 
 function Footer() {
+  const { theme } = useContext(ThemeContext);
+
   return (
-    <footer className="bg-gradient-to-b from-gray-900 to-black text-gray-300 pt-14 pb-8">
+    <footer
+      className={`pt-14 pb-8 transition-all duration-500 ${
+        theme === "dark"
+          ? "bg-gradient-to-b from-gray-900 to-black"
+          : "bg-gray-50"
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-6">
 
         {/* GRID */}
@@ -10,35 +19,70 @@ function Footer() {
 
           {/* BRAND */}
           <div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2
+              className={`text-2xl font-bold transition ${
+                theme === "dark" ? "text-white" : "text-gray-900"
+              } hover:text-purple-400`}
+            >
               Abdul Moiz
             </h2>
-            <p className="text-sm text-gray-400 mt-2 leading-6">
+
+            <p
+              className={`text-sm mt-2 leading-6 ${
+                theme === "dark" ? "text-gray-400" : "text-gray-600"
+              }`}
+            >
               Frontend developer learning modern web development using React and Tailwind CSS.
             </p>
           </div>
 
           {/* LINKS */}
           <div>
-            <h3 className="text-white font-semibold mb-3">Quick Links</h3>
+            <h3
+              className={`font-semibold mb-3 ${
+                theme === "dark" ? "text-white" : "text-gray-900"
+              }`}
+            >
+              Quick Links
+            </h3>
+
             <div className="flex flex-col gap-2 text-sm">
-              <a href="#home" className="hover:text-white transition">Home</a>
-              <a href="#about" className="hover:text-white transition">About</a>
-              <a href="#projects" className="hover:text-white transition">Projects</a>
-              <a href="#contact" className="hover:text-white transition">Contact</a>
+              {["Home", "About", "Projects", "Contact"].map((item, i) => (
+                <a
+                  key={i}
+                  href={`#${item.toLowerCase()}`}
+                  className={`transition hover:translate-x-1 ${
+                    theme === "dark"
+                      ? "text-gray-400 hover:text-purple-400"
+                      : "text-gray-600 hover:text-purple-600"
+                  }`}
+                >
+                  {item}
+                </a>
+              ))}
             </div>
           </div>
 
           {/* SOCIAL */}
           <div>
-            <h3 className="text-white font-semibold mb-3">Connect</h3>
+            <h3
+              className={`font-semibold mb-3 ${
+                theme === "dark" ? "text-white" : "text-gray-900"
+              }`}
+            >
+              Connect
+            </h3>
 
-            <div className="flex gap-4 text-xl">
+            <div className="flex gap-5 text-xl">
               <a
                 href="https://github.com/"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-white hover:scale-110 transition"
+                className={`transition hover:scale-110 ${
+                  theme === "dark"
+                    ? "text-gray-400 hover:text-purple-400"
+                    : "text-gray-600 hover:text-purple-600"
+                }`}
               >
                 <i className="fa-brands fa-github"></i>
               </a>
@@ -47,14 +91,22 @@ function Footer() {
                 href="https://www.linkedin.com/in/abdul-moiz-5108b3391"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:text-white hover:scale-110 transition"
+                className={`transition hover:scale-110 ${
+                  theme === "dark"
+                    ? "text-gray-400 hover:text-purple-400"
+                    : "text-gray-600 hover:text-purple-600"
+                }`}
               >
                 <i className="fa-brands fa-linkedin"></i>
               </a>
 
               <a
                 href="mailto:abdulmoizarain766@gmail.com"
-                className="hover:text-white hover:scale-110 transition"
+                className={`transition hover:scale-110 ${
+                  theme === "dark"
+                    ? "text-gray-400 hover:text-purple-400"
+                    : "text-gray-600 hover:text-purple-600"
+                }`}
               >
                 <i className="fa-solid fa-envelope"></i>
               </a>
@@ -64,10 +116,18 @@ function Footer() {
         </div>
 
         {/* LINE */}
-        <div className="border-t border-gray-800 my-8"></div>
+        <div
+          className={`my-8 border-t ${
+            theme === "dark" ? "border-gray-800" : "border-gray-200"
+          }`}
+        ></div>
 
         {/* BOTTOM */}
-        <div className="text-center text-xs text-gray-500">
+        <div
+          className={`text-center text-xs ${
+            theme === "dark" ? "text-gray-500" : "text-gray-600"
+          }`}
+        >
           © {new Date().getFullYear()} Abdul Moiz. All rights reserved.
         </div>
 
